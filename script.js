@@ -24,7 +24,7 @@ const DOT_RADIUS = 10;
 const TRAIL_LENGTH = 70;
 const TRAIL_STEP = 12;
 const TRAIL_FADE = 0.08;
-const TRAIL_RADIUS = DOT_RADIUS - 1; // fuller, but still softer than main dot
+const TRAIL_RADIUS = DOT_RADIUS - 1;
 
 // Speeds
 const BASE_SPEED = 2;
@@ -136,14 +136,30 @@ function updateUI() {
 }
 
 function updateDifficulty() {
-  if (runScore >= 10000) currentSpeed = BASE_SPEED + SPEED_UP_1 + SPEED_UP_2;
-  else if (runScore >= 1000) currentSpeed = BASE_SPEED + SPEED_UP_1;
-  else currentSpeed = BASE_SPEED;
+  // Vertical speed
+  let extraSpeed = 0;
 
+  // New: speed up after 500 score
+  if (runScore >= 500) {
+    extraSpeed += 0.8; // adjust to taste
+  }
+
+  if (runScore >= 1000) {
+    extraSpeed += SPEED_UP_1;
+  }
+
+  if (runScore >= 10000) {
+    extraSpeed += SPEED_UP_2;
+  }
+
+  currentSpeed = BASE_SPEED + extraSpeed;
+
+  // Bar width
   if (runScore >= 10000) barHalfWidth = BAR_HALF_HARD;
   else if (runScore >= 1000) barHalfWidth = BAR_HALF_MED;
   else barHalfWidth = BAR_HALF_EASY;
 
+  // Background
   if (runScore >= 50000) bgColor = "#0b0d11";
   else if (runScore >= 10000) bgColor = "#0a1110";
   else if (runScore >= 1000) bgColor = "#07090d";
